@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bright Future Academy | Est. 2066 BS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--pri:#1a56db;--sec:#f59e0b;--dark:#0f172a;--card:#fff;--text:#1e293b;--muted:#64748b;--light:#f1f5f9;--green:#16a34a;--red:#dc2626;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:#f8fafc;}
+
+/* NAV */
+nav{background:var(--dark);position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,.3);}
+.nav-top{background:var(--pri);padding:6px 2rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,255,255,.85);}
+.nav-top a{color:rgba(255,255,255,.85);text-decoration:none;}
+.nav-main{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 2rem;flex-wrap:wrap;gap:10px;}
+.logo-area{display:flex;align-items:center;gap:14px;}
+.logo-circle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--sec));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;border:3px solid var(--sec);}
+.school-name{color:#fff;}
+.school-name h1{font-size:1.1rem;font-weight:800;}
+.school-name p{font-size:.72rem;color:var(--sec);}
+.nav-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap;}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.88rem;padding:5px 0;border-bottom:2px solid transparent;transition:all .2s;}
+.nav-links a:hover{color:var(--sec);border-color:var(--sec);}
+.enroll-nav{background:var(--sec);color:var(--dark)!important;padding:8px 18px!important;border-radius:6px;font-weight:700!important;border-bottom:none!important;}
+.enroll-nav:hover{background:#fbbf24!important;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a8a 60%,#1a56db 100%);padding:90px 2rem 70px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-badge{display:inline-block;background:rgba(245,158,11,.2);border:1px solid var(--sec);color:var(--sec);border-radius:20px;padding:5px 18px;font-size:.8rem;font-weight:700;letter-spacing:1px;margin-bottom:1.5rem;}
+.hero h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:1rem;}
+.hero h2 span{color:var(--sec);}
+.hero p{color:rgba(255,255,255,.75);max-width:600px;margin:0 auto 2rem;font-size:1rem;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-pri{background:var(--sec);color:var(--dark);padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.95rem;transition:all .3s;}
+.btn-pri:hover{background:#fbbf24;transform:translateY(-2px);box-shadow:0 10px 30px rgba(245,158,11,.4);}
+.btn-sec{background:rgba(255,255,255,.1);color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.95rem;border:1px solid rgba(255,255,255,.3);transition:all .3s;}
+.btn-sec:hover{background:rgba(255,255,255,.2);}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:3.5rem;flex-wrap:wrap;}
+.hstat{text-align:center;}
+.hstat-n{font-size:2.2rem;font-weight:900;color:var(--sec);}
+.hstat-l{font-size:.75rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;}
+
+/* TICKER */
+.ticker-wrap{background:var(--pri);padding:10px 0;overflow:hidden;position:relative;}
+.ticker-label{position:absolute;left:0;top:0;bottom:0;background:var(--sec);color:var(--dark);font-weight:800;font-size:.82rem;padding:0 16px;display:flex;align-items:center;z-index:2;white-space:nowrap;}
+.ticker{display:flex;gap:3rem;animation:tick 28s linear infinite;padding-left:130px;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}
+}
+.ticker span{white-space:nowrap;color:#fff;font-size:.85rem;}
+.ticker span::before{content:'📢 ';}
+
+/* SECTIONS */
+section{padding:70px 2rem;}
+.container{max-width:1200px;margin:auto;}
+.sec-header{text-align:center;margin-bottom:3rem;}
+.sec-label{display:inline-block;background:rgba(26,86,219,.1);color:var(--pri);border-radius:20px;padding:4px 16px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem;}
+.sec-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:.7rem;}
+.sec-sub{color:var(--muted);max-width:500px;margin:auto;}
+
+/* CARDS */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.07);overflow:hidden;transition:all .3s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.12);}
+.card-icon{width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.card-body{padding:1.4rem;}
+.card-title{font-weight:700;font-size:1rem;margin-bottom:.4rem;}
+.card-desc{color:var(--muted);font-size:.87rem;}
+
+/* ABOUT */
+#about{background:var(--light);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-img{background:linear-gradient(135deg,var(--pri),#1e3a8a);border-radius:20px;height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:1rem;position:relative;overflow:hidden;}
+.about-img::before{content:'🏫';font-size:5rem;opacity:.15;position:absolute;top:20px;right:20px;}
+.est-badge{background:var(--sec);color:var(--dark);padding:8px 22px;border-radius:20px;font-weight:800;font-size:.9rem;}
+.about-img p{color:rgba(255,255,255,.8);text-align:center;padding:0 1.5rem;font-size:.9rem;}
+.about-points{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;}
+.apoint{display:flex;gap:12px;align-items:flex-start;}
+.apoint-icon{width:36px;height:36px;border-radius:8px;background:rgba(26,86,219,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;}
+.apoint-text h4{font-weight:700;font-size:.9rem;margin-bottom:2px;}
+.apoint-text p{color:var(--muted);font-size:.83rem;}
+
+/* BIRTHDAYS */
+#birthdays{background:linear-gradient(135deg,#fef3c7,#fde68a);}
+.bday-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;margin-top:2rem;}
+.bday-card{background:#fff;border-radius:14px;padding:1.2rem;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.08);transition:all .3s;border-top:4px solid var(--sec);}
+.bday-card:hover{transform:translateY(-4px);}
+.bday-avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--pri),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;color:#fff;margin:0 auto .8rem;}
+.bday-name{font-weight:700;font-size:.9rem;margin-bottom:2px;}
+.bday-class{color:var(--muted);font-size:.78rem;margin-bottom:.5rem;}
+.bday-today{background:var(--sec);color:var(--dark);border-radius:20px;padding:2px 10px;font-size:.72rem;font-weight:700;}
+.bday-soon{background:#dbeafe;color:var(--pri);border-radius:20px;padding:2px 10px;font-size:.72rem;font-weight:700;}
+.add-bday-btn{background:var(--pri);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:1.5rem;font-size:.9rem;transition:all .3s;}
+.add-bday-btn:hover{background:#1e40af;}
+
+/* TOPPERS */
+#toppers{background:#fff;}
+.class-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;}
+.ctab{background:var(--light);border:none;padding:7px 18px;border-radius:20px;cursor:pointer;font-size:.85rem;font-weight:600;color:var(--muted);transition:all .2s;}
+.ctab.active{background:var(--pri);color:#fff;}
+.toppers-display{display:none;}
+.toppers-display.active{display:block;}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;}
+.pod{text-align:center;}
+.pod-rank{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;color:#fff;margin:0 auto .8rem;}
+.pod-1{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 8px 25px rgba(245,158,11,.4);width:84px;height:84px;font-size:2.2rem;}
+.pod-2{background:linear-gradient(135deg,#94a3b8,#64748b);box-shadow:0 8px 25px rgba(100,116,139,.4);}
+.pod-3{background:linear-gradient(135deg,#b45309,#92400e);box-shadow:0 8px 25px rgba(180,83,9,.4);}
+.pod-name{font-weight:700;font-size:.9rem;}
+.pod-marks{color:var(--muted);font-size:.78rem;}
+.pod-bar{width:80px;background:var(--light);border-radius:8px 8px 0 0;margin:0 auto;margin-top:.8rem;}
+.pod-bar-1{height:90px;background:linear-gradient(to top,#f59e0b,#fbbf24);}
+.pod-bar-2{height:65px;background:linear-gradient(to top,#94a3b8,#cbd5e1);}
+.pod-bar-3{height:48px;background:linear-gradient(to top,#b45309,#d97706);}
+
+/* NOTICES */
+#notices{background:var(--light);}
+.notice-list{display:flex;flex-direction:column;gap:1rem;}
+.notice-item{background:#fff;border-radius:12px;padding:1.2rem 1.5rem;display:flex;gap:1.2rem;align-items:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.06);border-left:4px solid var(--pri);transition:all .2s;}
+.notice-item:hover{transform:translateX(4px);}
+.notice-item.holiday{border-left-color:var(--green);}
+.notice-item.exam{border-left-color:var(--red);}
+.notice-item.event{border-left-color:var(--sec);}
+.notice-date{min-width:50px;text-align:center;}
+.notice-day{font-size:1.5rem;font-weight:900;color:var(--pri);line-height:1;}
+.notice-mon{font-size:.7rem;color:var(--muted);text-transform:uppercase;}
+.notice-content h4{font-weight:700;font-size:.95rem;margin-bottom:3px;}
+.notice-content p{color:var(--muted);font-size:.83rem;}
+.notice-tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.7rem;font-weight:700;margin-top:.4rem;}
+.tag-holiday{background:#dcfce7;color:var(--green);}
+.tag-exam{background:#fee2e2;color:var(--red);}
+.tag-event{background:#fef3c7;color:#b45309;}
+
+/* ACTIVITIES */
+#activities{background:#fff;}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;}
+.act-card{border-radius:14px;overflow:hidden;position:relative;height:180px;cursor:pointer;transition:all .3s;}
+.act-card:hover{transform:scale(1.03);}
+.act-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.act-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,.9),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;}
+.act-title{color:#fff;font-weight:700;font-size:1rem;}
+.act-desc{color:rgba(255,255,255,.7);font-size:.78rem;}
+
+/* GALLERY */
+#gallery{background:var(--light);}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
+.gallery-item{border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#1a56db,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:3rem;cursor:pointer;transition:all .3s;position:relative;}
+.gallery-item:hover{transform:scale(1.04);box-shadow:0 10px 30px rgba(0,0,0,.2);}
+.gallery-label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:6px 10px;text-align:center;}
+
+/* ENROLLMENT */
+#enrollment{background:linear-gradient(135deg,var(--dark),#1e3a8a);}
+.enroll-wrap{background:#fff;border-radius:20px;max-width:900px;margin:auto;overflow:hidden;box-shadow:0 25px 80px rgba(0,0,0,.3);}
+.enroll-header{background:linear-gradient(135deg,var(--pri),#1e3a8a);padding:2rem;text-align:center;color:#fff;}
+.enroll-header h3{font-size:1.4rem;font-weight:800;margin-bottom:.3rem;}
+.enroll-header p{opacity:.8;font-size:.88rem;}
+.enroll-tabs{display:flex;overflow-x:auto;background:var(--light);border-bottom:1px solid #e2e8f0;}
+.etab{padding:12px 20px;border:none;background:none;font-size:.83rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;}
+.etab.active{color:var(--pri);border-color:var(--pri);background:#fff;}
+.enroll-body{padding:2rem;}
+.form-section{display:none;}
+.form-section.active{display:block;}
+.fs-title{font-size:1rem;font-weight:700;color:var(--pri);margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-row.full{grid-template-columns:1fr;}
+.form-row.three{grid-template-columns:1fr 1fr 1fr;}
+.fgroup{display:flex;flex-direction:column;gap:.4rem;}
+label{font-size:.82rem;font-weight:600;color:var(--text);}
+input,select,textarea{padding:10px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.9rem;font-family:inherit;outline:none;transition:all .2s;width:100%;}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(26,86,219,.1);}
+textarea{resize:vertical;min-height:80px;}
+.req{color:var(--red);}
+.enroll-nav-btns{display:flex;gap:10px;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;}
+.btn-next{background:var(--pri);color:#fff;border:none;padding:11px 28px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.9rem;transition:all .3s;}
+.btn-next:hover{background:#1e40af;}
+.btn-back{background:var(--light);color:var(--text);border:none;padding:11px 28px;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem;}
+.btn-submit{background:linear-gradient(135deg,var(--green),#15803d);color:#fff;border:none;padding:13px 36px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95rem;transition:all .3s;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(22,163,74,.4);}
+.progress-bar{height:5px;background:#e2e8f0;border-radius:3px;margin-bottom:1.5rem;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--pri),#7c3aed);border-radius:3px;transition:width .4s;}
+.success-msg{text-align:center;padding:2rem;display:none;}
+.success-msg.show{display:block;}
+.success-icon{font-size:4rem;margin-bottom:1rem;}
+.step-indicator{display:flex;justify-content:center;gap:.5rem;margin-bottom:1.5rem;}
+.step-dot{width:10px;height:10px;border-radius:50%;background:#e2e8f0;transition:all .3s;}
+.step-dot.active{background:var(--pri);transform:scale(1.3);}
+.step-dot.done{background:var(--green);}
+
+/* CONTACT */
+#contact{background:var(--light);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:1.2rem;}
+.cinfo-item{display:flex;gap:14px;align-items:flex-start;}
+.cinfo-icon{width:44px;height:44px;border-radius:10px;background:rgba(26,86,219,.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.cinfo-text h4{font-weight:700;font-size:.9rem;margin-bottom:2px;}
+.cinfo-text p{color:var(--muted);font-size:.85rem;}
+.map-placeholder{background:linear-gradient(135deg,var(--pri),#1e3a8a);border-radius:14px;height:200px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;margin-top:1rem;}
+.contact-form{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,.08);}
+.contact-form h3{font-weight:700;margin-bottom:1.5rem;}
+.cfgroup{margin-bottom:1rem;}
+.send-btn{background:var(--pri);color:#fff;border:none;padding:12px 30px;border-radius:8px;font-weight:700;cursor:pointer;width:100%;font-size:.95rem;transition:all .3s;}
+.send-btn:hover{background:#1e40af;}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:500px;overflow:hidden;}
+.modal-h{background:var(--pri);color:#fff;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.modal-h h3{font-weight:700;}
+.modal-x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem;}
+.modal-b{padding:1.5rem;}
+.modal-b .fgroup{margin-bottom:1rem;}
+
+footer{background:var(--dark);color:rgba(255,255,255,.7);padding:3rem 2rem 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;max-width:1200px;margin:0 auto 2rem;}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.footer-logo-c{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--sec));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;}
+.footer-name{color:#fff;font-weight:700;}
+.footer-desc{font-size:.83rem;line-height:1.6;}
+.footer-h{color:#fff;font-weight:700;margin-bottom:1rem;font-size:.9rem;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.footer-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.83rem;transition:color .2s;}
+.footer-links a:hover{color:var(--sec);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.2rem;text-align:center;font-size:.78rem;max-width:1200px;margin:auto;}
+
+@media(max-width:700px){.form-row,.form-row.three,.about-grid,.contact-grid{grid-template-columns:1fr;}.hero-stats{gap:1.5rem;}.nav-main{padding:10px 1rem;}.enroll-body{padding:1.2rem;}.podium{gap:.5rem;}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s;}
+.reveal.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ADD BIRTHDAY MODAL -->
+<div class="modal-bg" id="bdayModal">
+  <div class="modal">
+    <div class="modal-h"><h3>🎂 Add Birthday</h3><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <div class="modal-b">
+      <div class="fgroup"><label>Student Name <span class="req">*</span></label><input id="bdayName" placeholder="Full name"/></div>
+      <div class="fgroup"><label>Class <span class="req">*</span></label>
+        <select id="bdayClass"><option value="">Select Class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select>
+      </div>
+      <div class="fgroup"><label>Date of Birth <span class="req">*</span></label><input type="date" id="bdayDate"/></div>
+      <br/>
+      <button class="btn-next" style="width:100%" onclick="addBirthday()">Add Birthday 🎉</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-top">
+    <span>📍 Bharatpur, Bagmati Province, Nepal &nbsp;|&nbsp; Est. 2066 BS</span>
+    <span>📞 +977-9702304650 &nbsp;|&nbsp; ✉ school@brightfuture.edu.np</span>
+  </div>
+  <div class="nav-main">
+    <div class="logo-area">
+      <div class="logo-circle">BF</div>
+      <div class="school-name"><h1>Bright Future Academy</h1><p>Excellence in Education Since 2066 BS</p></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#notices">Notices</a></li>
+      <li><a href="#toppers">Toppers</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#enrollment" class="enroll-nav">Enroll Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🏆 Best School — Bagmati Province</div>
+  <h2>Where Every Child <span>Shines</span> Bright</h2>
+  <p>Providing world-class education from Nursery to Class 10. Nurturing young minds with knowledge, values and leadership since 2066 BS.</p>
+  <div class="hero-btns">
+    <a href="#enrollment" class="btn-pri">📋 Enroll Your Child</a>
+    <a href="#about" class="btn-sec">Learn More →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">15+</div><div class="hstat-l">Years of Excellence</div></div>
+    <div class="hstat"><div class="hstat-n">1200+</div><div class="hstat-l">Students</div></div>
+    <div class="hstat"><div class="hstat-n">60+</div><div class="hstat-l">Expert Teachers</div></div>
+    <div class="hstat"><div class="hstat-n">95%</div><div class="hstat-l">Pass Rate</div></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <span class="ticker-label">📢 NOTICE</span>
+  <div class="ticker">
+    <span>Annual Sports Day — Magh 15, 2081</span>
+    <span>Dashain Vacation: Ashwin 28 – Kartik 10</span>
+    <span>Class 10 Pre-Board Exam: Poush 1</span>
+    <span>Science Exhibition: Mangsir 5</span>
+    <span>Parent-Teacher Meeting: Kartik 20</span>
+    <span>Annual Sports Day — Magh 15, 2081</span>
+    <span>Dashain Vacation: Ashwin 28 – Kartik 10</span>
+    <span>Class 10 Pre-Board Exam: Poush 1</span>
+    <span>Science Exhibition: Mangsir 5</span>
+    <span>Parent-Teacher Meeting: Kartik 20</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-img">
+        <span style="font-size:3.5rem;position:relative;z-index:1">🏫</span>
+        <div class="est-badge">Established 2066 BS</div>
+        <p>One of the most successful and trusted schools in Bagmati Province — consistently ranked among the best for 15+ years.</p>
+      </div>
+      <div>
+        <div class="sec-label">About Us</div>
+        <h2 class="sec-title">Our Legacy of Excellence</h2>
+        <p style="color:var(--muted);margin-bottom:1.5rem;font-size:.93rem">Founded in 2066 BS, Bright Future Academy has grown to become the greatest and most successful school in the region. We offer holistic education from Nursery to Class 10, combining academic excellence with character development, sports, arts and leadership.</p>
+        <div class="about-points">
+          <div class="apoint"><div class="apoint-icon">📚</div><div class="apoint-text"><h4>Academic Excellence</h4><p>Top scores in SEE exams every year. 95%+ pass rate consistently.</p></div></div>
+          <div class="apoint"><div class="apoint-icon">🏆</div><div class="apoint-text"><h4>Award Winning</h4><p>Best School award winner for 5 consecutive years in Bagmati Province.</p></div></div>
+          <div class="apoint"><div class="apoint-icon">👩‍🏫</div><div class="apoint-text"><h4>Qualified Teachers</h4><p>60+ experienced and certified teachers dedicated to student success.</p></div></div>
+          <div class="apoint"><div class="apoint-icon">🌱</div><div class="apoint-text"><h4>Holistic Development</h4><p>Sports, arts, music, culture and leadership programs for all students.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section style="background:#fff;padding:60px 2rem;">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">What We Offer</div>
+      <h2 class="sec-title">Programs & Facilities</h2>
+    </div>
+    <div class="grid4 reveal">
+      <div class="card"><div class="card-icon" style="background:#eff6ff">🎒</div><div class="card-body"><div class="card-title">Nursery – UKG</div><div class="card-desc">Play-based early learning with trained early childhood educators.</div></div></div>
+      <div class="card"><div class="card-icon" style="background:#f0fdf4">📖</div><div class="card-body"><div class="card-title">Class 1 – 5</div><div class="card-desc">Strong foundation in core subjects with fun, interactive methods.</div></div></div>
+      <div class="card"><div class="card-icon" style="background:#fef3c7">🔬</div><div class="card-body"><div class="card-title">Class 6 – 8</div><div class="card-desc">Advanced Science, Math, Social Studies and Computer education.</div></div></div>
+      <div class="card"><div class="card-icon" style="background:#fdf2f8">🎓</div><div class="card-body"><div class="card-title">Class 9 – 10 (SEE)</div><div class="card-desc">Intensive SEE preparation with mock tests, labs and guidance.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BIRTHDAYS -->
+<section id="birthdays">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label" style="background:rgba(245,158,11,.2);color:#b45309">🎂 Celebrations</div>
+      <h2 class="sec-title">Birthday Celebrations 🎉</h2>
+      <p class="sec-sub">We celebrate every student's special day! Today's and upcoming birthdays are highlighted.</p>
+    </div>
+    <div class="bday-grid reveal" id="bdayGrid"></div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <button class="add-bday-btn" onclick="document.getElementById('bdayModal').classList.add('open')">+ Add a Birthday</button>
+    </div>
+  </div>
+</section>
+
+<!-- TOPPERS -->
+<section id="toppers">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">🏅 Class Rankings</div>
+      <h2 class="sec-title">Class Toppers</h2>
+      <p class="sec-sub">Celebrating the top 3 students of every class. Hard work pays off!</p>
+    </div>
+    <div class="class-tabs reveal" id="classTabs"></div>
+    <div id="toppersArea"></div>
+  </div>
+</section>
+
+<!-- NOTICES -->
+<section id="notices">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">📢 Announcements</div>
+      <h2 class="sec-title">Notices & Events</h2>
+    </div>
+    <div class="notice-list reveal">
+      <div class="notice-item holiday"><div class="notice-date"><div class="notice-day">28</div><div class="notice-mon">Ashwin</div></div><div class="notice-content"><h4>Dashain Holiday Begins</h4><p>School will remain closed from Ashwin 28 to Kartik 10, 2081 for Dashain festival.</p><span class="notice-tag tag-holiday">🌿 Holiday</span></div></div>
+      <div class="notice-item exam"><div class="notice-date"><div class="notice-day">1</div><div class="notice-mon">Poush</div></div><div class="notice-content"><h4>Class 10 Pre-Board Examination</h4><p>Pre-Board exams for Class 10 students. Students must bring admit cards. Starts 10:00 AM.</p><span class="notice-tag tag-exam">📝 Exam</span></div></div>
+      <div class="notice-item event"><div class="notice-date"><div class="notice-day">5</div><div class="notice-mon">Mangsir</div></div><div class="notice-content"><h4>Annual Science Exhibition 2081</h4><p>Students from Class 6–10 will present their science projects. Parents are welcome to attend.</p><span class="notice-tag tag-event">🔬 Event</span></div></div>
+      <div class="notice-item"><div class="notice-date"><div class="notice-day">20</div><div class="notice-mon">Kartik</div></div><div class="notice-content"><h4>Parent-Teacher Meeting</h4><p>PTM for all classes. Parents are requested to meet class teachers from 10 AM – 2 PM.</p><span class="notice-tag" style="background:#eff6ff;color:var(--pri)">👨‍👩‍👧 PTM</span></div></div>
+      <div class="notice-item holiday"><div class="notice-date"><div class="notice-day">15</div><div class="notice-mon">Magh</div></div><div class="notice-content"><h4>Annual Sports Day 2081</h4><p>Grand sports day event. All students must wear sports uniform. Parents are invited.</p><span class="notice-tag tag-holiday">🏃 Sports</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">🌟 Student Life</div>
+      <h2 class="sec-title">Activities & Clubs</h2>
+    </div>
+    <div class="act-grid reveal">
+      <div class="act-card" style="background:linear-gradient(135deg,#1a56db,#3b82f6)"><div class="act-bg">⚽</div><div class="act-overlay"><div class="act-title">Sports Club</div><div class="act-desc">Football, cricket, volleyball & athletics</div></div></div>
+      <div class="act-card" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><div class="act-bg">🎨</div><div class="act-overlay"><div class="act-title">Art & Craft</div><div class="act-desc">Painting, drawing & creative arts</div></div></div>
+      <div class="act-card" style="background:linear-gradient(135deg,#059669,#10b981)"><div class="act-bg">🔬</div><div class="act-overlay"><div class="act-title">Science Club</div><div class="act-desc">Experiments, robotics & innovation</div></div></div>
+      <div class="act-card" style="background:linear-gradient(135deg,#dc2626,#f87171)"><div class="act-bg">🎭</div><div class="act-overlay"><div class="act-title">Cultural Programs</div><div class="act-desc">Dance, drama, music & festivals</div></div></div>
+      <div class="act-card" style="background:linear-gradient(135deg,#b45309,#f59e0b)"><div class="act-bg">📚</div><div class="act-overlay"><div class="act-title">Library Club</div><div class="act-desc">Reading, debate & public speaking</div></div></div>
+      <div class="act-card" style="background:linear-gradient(135deg,#0f172a,#1e3a8a)"><div class="act-bg">💻</div><div class="act-overlay"><div class="act-title">Computer Club</div><div class="act-desc">Coding, digital skills & projects</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">📸 Gallery</div>
+      <h2 class="sec-title">School Life in Pictures</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1a56db,#7c3aed)"><span>🏫</span><div class="gallery-label">School Building</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#059669,#1a56db)"><span>🎒</span><div class="gallery-label">Morning Assembly</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#dc2626,#f59e0b)"><span>🏆</span><div class="gallery-label">Award Ceremony</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#7c3aed,#f472b6)"><span>🎨</span><div class="gallery-label">Art Exhibition</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#059669,#10b981)"><span>⚽</span><div class="gallery-label">Sports Day</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#b45309,#dc2626)"><span>🎭</span><div class="gallery-label">Annual Function</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#0f172a,#1a56db)"><span>🔬</span><div class="gallery-label">Science Fair</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#7c3aed,#1a56db)"><span>📚</span><div class="gallery-label">Library</div></div>
+    </div>
+    <p style="text-align:center;margin-top:1.5rem;color:var(--muted);font-size:.85rem">💡 Replace placeholder icons with real school photos when uploading to your server.</p>
+  </div>
+</section>
+
+<!-- ENROLLMENT -->
+<section id="enrollment">
+  <div class="container">
+    <div class="sec-header reveal" style="color:#fff">
+      <div class="sec-label" style="background:rgba(245,158,11,.2);color:var(--sec)">📋 Admissions Open</div>
+      <h2 class="sec-title" style="color:#fff">Student Enrollment Form</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.7)">Fill in all sections carefully. Our team will contact you within 2 working days.</p>
+    </div>
+    <div class="enroll-wrap reveal">
+      <div class="enroll-header">
+        <h3>📋 New Student Enrollment — 2081/82</h3>
+        <p>Bright Future Academy · Bharatpur, Bagmati Province</p>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+      <div class="step-indicator" id="stepDots"></div>
+      <div class="enroll-tabs" id="enrollTabs">
+        <button class="etab active" onclick="goTab(0)">👤 Personal</button>
+        <button class="etab" onclick="goTab(1)">👨‍👩‍👧 Family</button>
+        <button class="etab" onclick="goTab(2)">📚 Academic</button>
+        <button class="etab" onclick="goTab(3)">🏥 Health</button>
+        <button class="etab" onclick="goTab(4)">📞 Contact</button>
+      </div>
+      <div class="enroll-body">
+
+        <!-- Section 1: Personal -->
+        <div class="form-section active" id="fs0">
+          <div class="fs-title">👤 Student Personal Information</div>
+          <div class="form-row">
+            <div class="fgroup"><label>First Name <span class="req">*</span></label><input placeholder="e.g. Aarav"/></div>
+            <div class="fgroup"><label>Last Name <span class="req">*</span></label><input placeholder="e.g. Sharma"/></div>
+          </div>
+          <div class="form-row three">
+            <div class="fgroup"><label>Date of Birth <span class="req">*</span></label><input type="date"/></div>
+            <div class="fgroup"><label>Gender <span class="req">*</span></label><select><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div class="fgroup"><label>Nationality</label><input placeholder="Nepali" value="Nepali"/></div>
+          </div>
+          <div class="form-row">
+            <div class="fgroup"><label>Religion</label><input placeholder="e.g. Hindu"/></div>
+            <div class="fgroup"><label>Ethnicity / Caste</label><input placeholder="e.g. Brahmin"/></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Permanent Address <span class="req">*</span></label><input placeholder="Ward, Municipality, District"/></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Current Address (if different)</label><input placeholder="Current address"/></div>
+          </div>
+          <div class="enroll-nav-btns">
+            <span></span>
+            <button class="btn-next" onclick="goTab(1)">Next: Family Info →</button>
+          </div>
+        </div>
+
+        <!-- Section 2: Family -->
+        <div class="form-section" id="fs1">
+          <div class="fs-title">👨‍👩‍👧 Father's Information</div>
+          <div class="form-row">
+            <div class="fgroup"><label>Father's Full Name <span class="req">*</span></label><input placeholder="Full name"/></div>
+            <div class="fgroup"><label>Occupation</label><input placeholder="e.g. Farmer, Teacher"/></div>
+          </div>
+          <div class="form-row">
+            <div class="fgroup"><label>Phone Number <span class="req">*</span></label><input placeholder="98XXXXXXXX"/></div>
+            <div class="fgroup"><label>Email</label><input type="email" placeholder="father@email.com"/></div>
+          </div>
+          <br/>
+          <div class="fs-title">👩 Mother's Information</div>
+          <div class="form-row">
+            <div class="fgroup"><label>Mother's Full Name <span class="req">*</span></label><input placeholder="Full name"/></div>
+            <div class="fgroup"><label>Occupation</label><input placeholder="e.g. Housewife, Nurse"/></div>
+          </div>
+          <div class="form-row">
+            <div class="fgroup"><label>Phone Number</label><input placeholder="98XXXXXXXX"/></div>
+            <div class="fgroup"><label>Email</label><input type="email" placeholder="mother@email.com"/></div>
+          </div>
+          <br/>
+          <div class="fs-title">🧑 Local Guardian (if any)</div>
+          <div class="form-row">
+            <div class="fgroup"><label>Guardian Name</label><input placeholder="Full name"/></div>
+            <div class="fgroup"><label>Relation</label><input placeholder="e.g. Uncle, Aunt"/></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Guardian Phone</label><input placeholder="98XXXXXXXX"/></div>
+          </div>
+          <div class="enroll-nav-btns">
+            <button class="btn-back" onclick="goTab(0)">← Back</button>
+            <button class="btn-next" onclick="goTab(2)">Next: Academic Info →</button>
+          </div>
+        </div>
+
+        <!-- Section 3: Academic -->
+        <div class="form-section" id="fs2">
+          <div class="fs-title">📚 Academic Information</div>
+          <div class="form-row">
+            <div class="fgroup"><label>Applying for Class <span class="req">*</span></label>
+              <select><option value="">Select Class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select>
+            </div>
+            <div class="fgroup"><label>Section Preference</label><select><option>No Preference</option><option>Section A</option><option>Section B</option><option>Section C</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="fgroup"><label>Previous School Name</label><input placeholder="School name"/></div>
+            <div class="fgroup"><label>Previous Class Passed</label><input placeholder="e.g. Class 5"/></div>
+          </div>
+          <div class="form-row">
+            <div class="fgroup"><label>Marks / GPA in Last Class</label><input placeholder="e.g. 450/500 or 3.9 GPA"/></div>
+            <div class="fgroup"><label>Medium of Instruction</label><select><option>Nepali & English</option><option>English Medium</option><option>Nepali Medium</option></select></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Reason for Changing School</label><textarea placeholder="Optional — why are you switching schools?"></textarea></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Special Achievements / Awards</label><textarea placeholder="Any medals, trophies, competitions won..."></textarea></div>
+          </div>
+          <div class="enroll-nav-btns">
+            <button class="btn-back" onclick="goTab(1)">← Back</button>
+            <button class="btn-next" onclick="goTab(3)">Next: Health Info →</button>
+          </div>
+        </div>
+
+        <!-- Section 4: Health -->
+        <div class="form-section" id="fs3">
+          <div class="fs-title">🏥 Health & Medical Information</div>
+          <div class="form-row">
+            <div class="fgroup"><label>Blood Group</label><select><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+            <div class="fgroup"><label>Any Disability?</label><select><option>None</option><option>Physical</option><option>Visual</option><option>Hearing</option><option>Learning</option><option>Other</option></select></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Known Allergies</label><input placeholder="e.g. Peanuts, Dust, Pollen (write None if no allergies)"/></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Ongoing Medical Conditions</label><textarea placeholder="e.g. Asthma, Diabetes... Write None if healthy"></textarea></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Regular Medications (if any)</label><input placeholder="Medicine name and dosage"/></div>
+          </div>
+          <div class="form-row">
+            <div class="fgroup"><label>Doctor's Name (if regular)</label><input placeholder="Dr. Sharma"/></div>
+            <div class="fgroup"><label>Doctor's Phone</label><input placeholder="98XXXXXXXX"/></div>
+          </div>
+          <div class="enroll-nav-btns">
+            <button class="btn-back" onclick="goTab(2)">← Back</button>
+            <button class="btn-next" onclick="goTab(4)">Next: Contact & Documents →</button>
+          </div>
+        </div>
+
+        <!-- Section 5: Contact & Docs -->
+        <div class="form-section" id="fs4">
+          <div class="fs-title">📞 Contact & Document Submission</div>
+          <div class="form-row">
+            <div class="fgroup"><label>Student's Phone (if any)</label><input placeholder="98XXXXXXXX"/></div>
+            <div class="fgroup"><label>How did you hear about us?</label><select><option>Friend / Family</option><option>Social Media</option><option>Newspaper</option><option>Website</option><option>Other</option></select></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Transport Required?</label><select><option>No — will come by own</option><option>Yes — School Bus</option><option>Yes — Van</option></select></div>
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Extracurricular Interests</label><textarea placeholder="Sports, music, dance, art, computers... what does your child enjoy?"></textarea></div>
+          </div>
+          <br/>
+          <div class="fs-title" style="font-size:.88rem;color:var(--muted)">📄 Documents to Bring on Admission Day</div>
+          <div style="background:var(--light);border-radius:10px;padding:1rem;margin-bottom:1rem;font-size:.85rem;color:var(--text);line-height:2">
+            ✅ Birth Certificate (Photocopy + Original)<br/>
+            ✅ Previous School's Transfer Certificate<br/>
+            ✅ Mark Sheet / Report Card of Last Class<br/>
+            ✅ Citizenship of Father or Mother<br/>
+            ✅ 4 Passport Size Photos<br/>
+            ✅ Character Certificate (if applicable)
+          </div>
+          <div class="form-row full">
+            <div class="fgroup"><label>Additional Message / Special Requests</label><textarea placeholder="Anything important you want the school to know..."></textarea></div>
+          </div>
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:1rem;margin:1rem 0;font-size:.82rem;color:#166534">
+            ✅ By submitting this form, you confirm that all information provided is accurate. The school team will call you within 2 working days to confirm your enrollment appointment.
+          </div>
+          <div class="enroll-nav-btns">
+            <button class="btn-back" onclick="goTab(3)">← Back</button>
+            <button class="btn-submit" onclick="submitForm()">✅ Submit Application</button>
+          </div>
+          <div class="success-msg" id="successMsg">
+            <div class="success-icon">🎉</div>
+            <h3 style="font-size:1.3rem;margin-bottom:.5rem">Application Submitted!</h3>
+            <p style="color:var(--muted)">Thank you! Our admissions team will contact you within 2 working days to confirm your appointment. Welcome to Bright Future Academy!</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">📍 Find Us</div>
+      <h2 class="sec-title">Contact & Location</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="cinfo-item"><div class="cinfo-icon">📍</div><div class="cinfo-text"><h4>Address</h4><p>Bright Future Academy<br/>Bharatpur-10, Bagmati Province, Nepal</p></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">📞</div><div class="cinfo-text"><h4>Phone</h4><p>+977-9702304650<br/>+977-056-XXXXXX (Office)</p></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">✉️</div><div class="cinfo-text"><h4>Email</h4><p>school@brightfuture.edu.np<br/>admissions@brightfuture.edu.np</p></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">🕐</div><div class="cinfo-text"><h4>Office Hours</h4><p>Sunday – Friday: 9:00 AM – 5:00 PM<br/>Saturday: Closed</p></div></div>
+        <div class="map-placeholder">🗺️</div>
+      </div>
+      <div class="contact-form">
+        <h3>Send us a Message</h3>
+        <div class="cfgroup"><label>Your Name</label><input placeholder="Full name"/></div>
+        <div class="cfgroup"><label>Phone / Email</label><input placeholder="Contact details"/></div>
+        <div class="cfgroup"><label>Subject</label><select><option>Admission Inquiry</option><option>General Question</option><option>Fee Structure</option><option>Transfer Certificate</option><option>Other</option></select></div>
+        <div class="cfgroup"><label>Message</label><textarea placeholder="Write your message here..."></textarea></div>
+        <button class="send-btn" onclick="this.textContent='Message Sent ✓';this.style.background='var(--green)'">Send Message 📨</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><div class="footer-logo-c">BF</div><span class="footer-name">Bright Future Academy</span></div>
+      <p class="footer-desc">Providing quality education from Nursery to Class 10 since 2066 BS. One of the most successful schools in Bagmati Province, Nepal.</p>
+    </div>
+    <div>
+      <div class="footer-h">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#notices">Notices & Events</a></li>
+        <li><a href="#toppers">Class Toppers</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#enrollment">Enrollment Form</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Academics</div>
+      <ul class="footer-links">
+        <li><a href="#">Nursery – UKG</a></li>
+        <li><a href="#">Class 1 – 5</a></li>
+        <li><a href="#">Class 6 – 8</a></li>
+        <li><a href="#">Class 9 – 10 (SEE)</a></li>
+        <li><a href="#">Fee Structure</a></li>
+        <li><a href="#">Scholarship</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">📍 Bharatpur, Bagmati Province</a></li>
+        <li><a href="#">📞 9702304650</a></li>
+        <li><a href="#">✉ school@brightfuture.edu.np</a></li>
+        <li><a href="#">🕐 Sun–Fri: 9AM–5PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2081 BS Bright Future Academy · Bharatpur, Nepal · All Rights Reserved · Designed by Sugam Bhusal</p>
+  </div>
+</footer>
+
+<script>
+// ── TOPPERS DATA ──
+const toppers={
+  'Nursery':[{n:'Priya Thapa',m:'A+',pct:'98%'},{n:'Rohan Adhikari',m:'A+',pct:'96%'},{n:'Sita Karki',m:'A',pct:'93%'}],
+  'LKG':[{n:'Aiden Sharma',m:'A+',pct:'97%'},{n:'Nisha Poudel',m:'A+',pct:'95%'},{n:'Rajan Basnet',m:'A',pct:'92%'}],
+  'UKG':[{n:'Mira Gurung',m:'A+',pct:'99%'},{n:'Bikash Tamang',m:'A+',pct:'96%'},{n:'Pooja Rai',m:'A',pct:'94%'}],
+  'Class 1':[{n:'Sneha Shrestha',m:'495/500',pct:'99%'},{n:'Dipak Oli',m:'488/500',pct:'97.6%'},{n:'Anita Bista',m:'481/500',pct:'96.2%'}],
+  'Class 2':[{n:'Kabir Magar',m:'492/500',pct:'98.4%'},{n:'Rima Dahal',m:'485/500',pct:'97%'},{n:'Sunil Yadav',m:'478/500',pct:'95.6%'}],
+  'Class 3':[{n:'Puja Neupane',m:'490/500',pct:'98%'},{n:'Hari Khadka',m:'482/500',pct:'96.4%'},{n:'Laxmi Koirala',m:'476/500',pct:'95.2%'}],
+  'Class 4':[{n:'Arjun Pandey',m:'488/500',pct:'97.6%'},{n:'Kamala Tamang',m:'480/500',pct:'96%'},{n:'Dev Acharya',m:'473/500',pct:'94.6%'}],
+  'Class 5':[{n:'Sunita Sapkota',m:'486/500',pct:'97.2%'},{n:'Binod Chaudhary',m:'479/500',pct:'95.8%'},{n:'Gita Thapa',m:'471/500',pct:'94.2%'}],
+  'Class 6':[{n:'Ramesh Hamal',m:'484/500',pct:'96.8%'},{n:'Saraswati Pun',m:'476/500',pct:'95.2%'},{n:'Nabin Subedi',m:'469/500',pct:'93.8%'}],
+  'Class 7':[{n:'Mandira Limbu',m:'490/500',pct:'98%'},{n:'Suresh Bhattarai',m:'482/500',pct:'96.4%'},{n:'Deepa Karmacharya',m:'474/500',pct:'94.8%'}],
+  'Class 8':[{n:'Arun Ghimire',m:'487/500',pct:'97.4%'},{n:'Sabina Rana',m:'479/500',pct:'95.8%'},{n:'Krishna Rijal',m:'471/500',pct:'94.2%'}],
+  'Class 9':[{n:'Smriti Thapa',m:'492/500',pct:'98.4%'},{n:'Roshan Timilsina',m:'484/500',pct:'96.8%'},{n:'Anjali Dhakal',m:'476/500',pct:'95.2%'}],
+  'Class 10':[{n:'Nirmala Poudel',m:'498/500',pct:'99.6%'},{n:'Bibek Shrestha',m:'493/500',pct:'98.6%'},{n:'Sushmita Bohara',m:'487/500',pct:'97.4%'}]
+};
+const classes=Object.keys(toppers);
+let activeClass=0;
+const tabsEl=document.getElementById('classTabs');
+const areaEl=document.getElementById('toppersArea');
+classes.forEach((c,i)=>{
+  const btn=document.createElement('button');
+  btn.className='ctab'+(i===0?' active':'');
+  btn.textContent=c;
+  btn.onclick=()=>{document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderToppers(i);};
+  tabsEl.appendChild(btn);
+});
+function renderToppers(i){
+  const data=toppers[classes[i]];
+  areaEl.innerHTML=`<div class="podium">
+    <div class="pod"><div class="pod-rank pod-2">🥈</div><div class="pod-name">${data[1].n}</div><div class="pod-marks">${data[1].m} · ${data[1].pct}</div><div class="pod-bar pod-bar-2"></div></div>
+    <div class="pod"><div class="pod-rank pod-1">🥇</div><div class="pod-name">${data[0].n}</div><div class="pod-marks">${data[0].m} · ${data[0].pct}</div><div class="pod-bar pod-bar-1"></div></div>
+    <div class="pod"><div class="pod-rank pod-3">🥉</div><div class="pod-name">${data[2].n}</div><div class="pod-marks">${data[2].m} · ${data[2].pct}</div><div class="pod-bar pod-bar-3"></div></div>
+  </div>`;
+}
+renderToppers(0);
+
+// ── ENROLLMENT TABS ──
+let currentTab=0;
+const tabs=document.querySelectorAll('.etab');
+const sections=document.querySelectorAll('.form-section');
+const dots=document.getElementById('stepDots');
+const fill=document.getElementById('progressFill');
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='step-dot'+(i===0?' active':'');dots.appendChild(d);}
+function goTab(n){
+  sections.forEach(s=>s.classList.remove('active'));
+  tabs.forEach(t=>t.classList.remove('active'));
+  sections[n].classList.add('active');
+  tabs[n].classList.add('active');
+  currentTab=n;
+  fill.style.width=((n+1)/5*100)+'%';
+  document.querySelectorAll('.step-dot').forEach((d,i)=>{d.className='step-dot'+(i<n?'done':i===n?' active':'');});
+}
+
+function submitForm(){
+  document.getElementById('successMsg').classList.add('show');
+  document.querySelector('.enroll-nav-btns:last-of-type').style.display='none';
+}
+
+// ── BIRTHDAYS ──
+const defaultBdays=[
+  {n:'Anjali Sharma',c:'Class 5',d:new Date().toISOString().slice(0,10),init:'AS'},
+  {n:'Ramesh Pokhrel',c:'Class 8',d:getTomorrow(),init:'RP'},
+  {n:'Sita Gurung',c:'Class 3',d:getNextDay(3),init:'SG'},
+  {n:'Bikash Thapa',c:'Class 10',d:getNextDay(5),init:'BT'},
+  {n:'Priya Karki',c:'Nursery',d:getNextDay(7),init:'PK'},
+  {n:'Dipak Rai',c:'Class 7',d:getNextDay(10),init:'DR'},
+];
+function getTomorrow(){const d=new Date();d.setDate(d.getDate()+1);return d.toISOString().slice(0,10);}
+function getNextDay(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+let bdays=[...defaultBdays];
+function getInitials(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
+const colors=['#1a56db','#7c3aed','#059669','#dc2626','#b45309','#0891b2','#9333ea','#16a34a'];
+function renderBdays(){
+  const grid=document.getElementById('bdayGrid');
+  const today=new Date().toISOString().slice(0,10);
+  grid.innerHTML=bdays.map((b,i)=>{
+    const isToday=b.d===today;
+    const daysUntil=Math.ceil((new Date(b.d)-new Date(today))/(1000*60*60*24));
+    const badge=isToday?'<span class="bday-today">🎂 Today!</span>':daysUntil<=7?`<span class="bday-soon">In ${daysUntil} day${daysUntil>1?'s':''}</span>`:`<span style="color:var(--muted);font-size:.72rem">${new Date(b.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`;
+    return `<div class="bday-card">
+      <div class="bday-avatar" style="background:${colors[i%colors.length]}">${b.init||getInitials(b.n)}</div>
+      <div class="bday-name">${b.n}</div>
+      <div class="bday-class">${b.c}</div>
+      ${badge}
+    </div>`;
+  }).join('');
+}
+function addBirthday(){
+  const n=document.getElementById('bdayName').value.trim();
+  const c=document.getElementById('bdayClass').value;
+  const d=document.getElementById('bdayDate').value;
+  if(!n||!c||!d){alert('Please fill all fields!');return;}
+  bdays.unshift({n,c,d,init:getInitials(n)});
+  renderBdays();
+  closeModal();
+  document.getElementById('bdayName').value='';
+  document.getElementById('bdayClass').value='';
+  document.getElementById('bdayDate').value='';
+}
+function closeModal(){document.getElementById('bdayModal').classList.remove('open');}
+renderBdays();
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('show');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
